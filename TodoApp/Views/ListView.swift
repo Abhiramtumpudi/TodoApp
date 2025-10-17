@@ -12,16 +12,14 @@ struct ListView: View {
     let items : [ItemModels] = [
         ItemModels(title: "First Item", isCompleted: false),
         ItemModels(title: "Second Item", isCompleted: true),
-        ItemModels(title: "First Item", isCompleted: false)
+        ItemModels(title: "Third Item", isCompleted: false)
     ]
     
     var body: some View {
             
             List(items) {  item in
                 HStack {
-                    Image(systemName: item.isCompleted ? "checkmark.circle" : "circle")
-                        .foregroundStyle(item.isCompleted ? .green : .red)
-                    Text(item.title)
+                    ListRowView(item: item)
                 }
                 
             }
