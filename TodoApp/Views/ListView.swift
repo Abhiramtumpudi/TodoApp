@@ -8,39 +8,47 @@
 import SwiftUI
 
 struct ListView: View {
-    
-    let items : [ItemModels] = [
-        ItemModels(title: "First Item", isCompleted: false),
-        ItemModels(title: "Second Item", isCompleted: true),
-        ItemModels(title: "Third Item", isCompleted: false)
-    ]
+
+    @EnvironmentObject var listViewModel : ListViewModel
     
     var body: some View {
-            
-            List(items) {  item in
-                HStack {
-                    ListRowView(item: item)
-                }
-                
+        
+        List {
+            ForEach(listViewModel.items) { item in
+                ListRowView(item: item)
+                    .onTapGesture {
+                        withAnimation {
+                            listViewModel.updateItem(item: item)
+                        }
+                    }
             }
-            
-            .listStyle(.plain)
-            .navigationTitle("TodoList📝")
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    EditButton()
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    NavigationLink("Add", destination: AddItem())
-                }
+            .onDelete(perform: listViewModel.deleteItems)
+            .onMove(perform: listViewModel.moveItems)
+        }
+        
+        .listStyle(.plain)
+        .navigationTitle("TodoList📝")
+        .toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                EditButton()
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                NavigationLink("Add", destination: AddItem())
             }
         }
+        
     }
+    
+   
+}
 
 
 
 #Preview {
+    
     NavigationView{
         ListView()
+        
     }
+    .environmentObject(ListViewModel())
 }

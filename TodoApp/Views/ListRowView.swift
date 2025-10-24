@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct ListRowView: View {
-    let item : ItemModels
+    
+    let item : ItemModel
     
     var body: some View {
         HStack {
@@ -24,8 +25,8 @@ struct ListRowView: View {
 
 #Preview {
     
-     let item1 = ItemModels(title: "This is first task", isCompleted: false)
-    let item2 = ItemModels(title: "This is second task", isCompleted: true)
+     let item1 = ItemModel(title: "This is first task", isCompleted: false)
+    let item2 = ItemModel(title: "This is second task", isCompleted: true)
     
     Group {
         

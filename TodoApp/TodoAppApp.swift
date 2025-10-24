@@ -9,12 +9,17 @@ import SwiftUI
 
 @main
 struct TodoAppApp: App {
+    
+    @StateObject var itemViewModel : ListViewModel = ListViewModel()
+    
     var body: some Scene {
         WindowGroup {
-         
+            
+            NavigationStack {
                 ListView()
-                
-           
+            }
+            .environmentObject(itemViewModel)
+            
         }
     }
 }
