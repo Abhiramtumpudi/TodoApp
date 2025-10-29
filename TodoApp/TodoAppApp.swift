@@ -11,7 +11,7 @@ import SwiftUI
 struct TodoAppApp: App {
     
     @StateObject var itemViewModel : ListViewModel = ListViewModel()
-    
+
     var body: some Scene {
         WindowGroup {
             

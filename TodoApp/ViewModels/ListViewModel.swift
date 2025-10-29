@@ -11,17 +11,24 @@ import SwiftUI
 
 class ListViewModel : ObservableObject {
     
-    @Published var items : [ItemModel] = []
+    @Published var items : [ItemModel] = [] {
+        didSet {
+            saveData()
+        }
+    }
+    
+    let itemskey = "items_list"
     
     init() {
        getItems()
     }
     
     func getItems() {
-        let mockData =  [ItemModel(title: "First Item", isCompleted: false),
-        ItemModel(title: "Second Item", isCompleted: true),
-        ItemModel(title: "Third Item", isCompleted: false)]
-        items.append(contentsOf: mockData)
+        guard
+              let data = UserDefaults.standard.data(forKey: itemskey) ,
+              let saveditems = try? JSONDecoder().decode([ItemModel].self, from: data)
+         else { return }
+        self.items = saveditems
     }
     
     func deleteItems(_ indexSet : IndexSet) {
@@ -37,6 +44,12 @@ class ListViewModel : ObservableObject {
     func updateItem(item : ItemModel) {
         if let index = items.firstIndex(where: {$0.id == item.id}) {
             items[index] = item.updateCompletion()
+        }
+    }
+    
+    func saveData() {
+        if let encodeData = try? JSONEncoder().encode(items) {
+            UserDefaults.standard.set(encodeData, forKey:  itemskey)
         }
     }
     

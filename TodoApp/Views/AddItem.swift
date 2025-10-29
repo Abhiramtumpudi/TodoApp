@@ -21,7 +21,7 @@ struct AddItem: View {
                 TextField("Add an Item", text: $textFieldText)
                     .padding(.horizontal)
                     .frame(height:55)
-                    .background(Color(#colorLiteral(red: 0.8039215803, green: 0.8039215803, blue: 0.8039215803, alpha: 1)))
+                    .background(Color(#colorLiteral(red: 0.921431005, green: 0.9214526415, blue: 0.9214410186, alpha: 1)))
                     .cornerRadius(10)
                 
                 Button(action :

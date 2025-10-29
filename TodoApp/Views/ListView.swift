@@ -10,7 +10,7 @@ import SwiftUI
 struct ListView: View {
 
     @EnvironmentObject var listViewModel : ListViewModel
-    
+
     var body: some View {
         
         List {
@@ -29,7 +29,7 @@ struct ListView: View {
         .listStyle(.plain)
         .navigationTitle("TodoList📝")
         .toolbar {
-            ToolbarItem(placement: .navigationBarLeading) {
+            ToolbarItem(placement: .topBarLeading) {
                 EditButton()
             }
             ToolbarItem(placement: .topBarTrailing) {
@@ -46,7 +46,7 @@ struct ListView: View {
 
 #Preview {
     
-    NavigationView{
+    NavigationStack{
         ListView()
         
     }
